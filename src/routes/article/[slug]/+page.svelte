@@ -1,177 +1,183 @@
 <script>
-  import { goto } from '$app/navigation';
   import { base } from '$app/paths';
-  import { onMount, onDestroy, tick } from 'svelte';
+  import { onMount, tick } from 'svelte';
   import { ARTICLES } from '$lib/data.js';
-  import { fmtDate } from '$lib/utils.js';
-  import { t, loc, lang } from '$lib/i18n.js';
+  import { fmtDate, tagById } from '$lib/utils.js';
+  import { t } from '$lib/i18n.js';
+  import { SITE, pageTitle } from '$lib/site.js';
   import TagPill from '$lib/components/TagPill.svelte';
-  import SectionHead from '$lib/components/SectionHead.svelte';
-  import ArticleList from '$lib/components/ArticleList.svelte';
-  import Icons from '$lib/components/icons.svelte';
   import Giscus from '$lib/components/Giscus.svelte';
 
-  const enModules = import.meta.glob('/src/content/articles/*/en.svx', { eager: true });
-  const frModules = import.meta.glob('/src/content/articles/*/fr.svx', { eager: true });
+  const modules = import.meta.glob('/src/content/articles/*/en.svx', { eager: true });
 
   let { data } = $props();
   const article = $derived(data.article);
-  const la = $derived($loc(article));
+  const Content = $derived(modules[`/src/content/articles/${article.slug}/en.svx`]?.default);
 
-  const ContentEn = $derived(enModules[`/src/content/articles/${article.slug}/en.svx`]?.default);
-  const ContentFr = $derived(frModules[`/src/content/articles/${article.slug}/fr.svx`]?.default);
-  const Content = $derived($lang === 'fr' && ContentFr ? ContentFr : ContentEn);
+  const articleUrl = $derived(`${SITE.url}/article/${article.slug}/`);
+  // A principle on the home page that cites this article as its case study.
+  const principle = $derived($t.home.principles.items.find((p) => p.href === `/article/${article.slug}/`));
+  const more = $derived(ARTICLES.filter((a) => a.slug !== article.slug).slice(0, 3));
 
-  const SITE = 'https://trystan-sarrade.com';
-  const articleUrl = $derived(`${SITE}/article/${article.slug}/`);
   const jsonLd = $derived(
     JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'BlogPosting',
-      headline: la.title,
-      description: la.excerpt,
+      headline: article.title,
+      description: article.excerpt,
       datePublished: article.date,
-      inLanguage: $lang,
+      inLanguage: 'en',
       keywords: article.tags.join(', '),
       mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrl },
-      author: {
-        '@type': 'Person',
-        name: 'Trystan Sarrade',
-        url: `${SITE}/about/`
-      },
-      publisher: {
-        '@type': 'Person',
-        name: 'Trystan Sarrade',
-        url: `${SITE}/about/`
-      }
+      author: { '@type': 'Person', name: SITE.maintainer.name, url: `${SITE.url}/about/#maintainer` },
+      publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url }
     }).replace(/</g, '\\u003c')
   );
 
   let progress = $state(0);
-  let tocActive = $state(null);
+  let activeId = $state(null);
   let toc = $state([]);
+  let bodyEl = $state(null);
 
-  let articleEl = $state(null);
-
-  const related = $derived(
-    ARTICLES.filter((a) => a.slug !== article.slug && a.tags.some((tag) => article.tags.includes(tag))).slice(0, 3)
-  );
-
-  // Rebuild TOC from DOM whenever content or language changes
+  // Rebuild the table of contents from the rendered headings.
   $effect(() => {
-    const el = articleEl;
-    void Content; // track dependency
-    if (!el || typeof window === 'undefined') return;
+    const el = bodyEl;
+    void Content;
+    if (!el) return;
     tick().then(() => {
-      const headings = el.querySelectorAll('h2[id], h3[id]');
-      toc = Array.from(headings).map((h) => ({
+      toc = Array.from(el.querySelectorAll('h2[id], h3[id]')).map((h) => ({
         id: h.id,
         text: h.textContent?.trim() ?? '',
-        level: parseInt(h.tagName[1])
+        level: Number(h.tagName[1])
       }));
     });
   });
 
   function onScroll() {
-    const el = articleEl;
+    const el = bodyEl;
     if (!el) return;
     const r = el.getBoundingClientRect();
-    const h = el.offsetHeight - window.innerHeight;
-    const p = Math.max(0, Math.min(1, -r.top / Math.max(1, h)));
-    progress = p;
-
-    const headings = el.querySelectorAll('h2[id], h3[id]');
+    progress = Math.max(0, Math.min(1, -r.top / Math.max(1, el.offsetHeight - window.innerHeight)));
     let active = null;
-    headings.forEach((hh) => {
-      const top = hh.getBoundingClientRect().top;
-      if (top < 120) active = hh.id;
+    el.querySelectorAll('h2[id], h3[id]').forEach((h) => {
+      if (h.getBoundingClientRect().top < 140) active = h.id;
     });
-    tocActive = active;
+    activeId = active;
   }
 
   onMount(() => {
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
-  });
-  onDestroy(() => {
-    if (typeof window !== 'undefined') window.removeEventListener('scroll', onScroll);
+    return () => window.removeEventListener('scroll', onScroll);
   });
 </script>
 
 <svelte:head>
-  <title>{la.title} · Trystan Sarrade</title>
-  <meta name="description" content={la.excerpt} />
+  <title>{pageTitle(article.title)}</title>
+  <meta name="description" content={article.excerpt} />
   <link rel="canonical" href={articleUrl} />
+  <meta property="og:site_name" content={SITE.name} />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content={la.title} />
-  <meta property="og:description" content={la.excerpt} />
+  <meta property="og:title" content={article.title} />
+  <meta property="og:description" content={article.excerpt} />
   <meta property="og:url" content={articleUrl} />
   <meta property="article:published_time" content={article.date} />
-  <meta property="article:author" content="Trystan Sarrade" />
+  <meta property="article:author" content={SITE.maintainer.name} />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content={la.title} />
-  <meta name="twitter:description" content={la.excerpt} />
+  <meta name="twitter:title" content={article.title} />
+  <meta name="twitter:description" content={article.excerpt} />
   {@html `<script type="application/ld+json">${jsonLd}</script>`}
 </svelte:head>
 
 <div class="reading-progress" style="transform: scaleX({progress})"></div>
-<div class="page article-page">
-  <button class="back-link" onclick={() => goto(`${base}/articles/`)}>{$t.article.backLink}</button>
 
-  <header class="article-head">
-    <div class="article-tags">
-      {#each article.tags as tag (tag)}
-        <TagPill id={tag} />
-      {/each}
+<section class="blueprint article-hero" style="--grid-x: 20%; --grid-y: 10%">
+  <div class="container" style="padding-bottom: 64px">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="{base}/articles/">{$t.article.crumb}</a>
+      {#if article.tags[0]}
+        <span aria-hidden="true">/</span>
+        <span>{tagById(article.tags[0]).label}</span>
+      {/if}
+    </nav>
+    <h1 class="page-title" style="margin-top: 32px">{article.title}</h1>
+    <p class="page-lede" style="color: var(--text-2)">{article.excerpt}</p>
+    <div class="byline">
+      <span class="byline-person">
+        <img class="byline-photo" src="{base}/trystanx60.jpg" alt="" width="40" height="40" />
+        <span>
+          <a class="byline-name" href="{base}/about/#maintainer">{SITE.maintainer.name}</a>
+          <span class="byline-meta"><time datetime={article.date}>{fmtDate(article.date, $t.dateLocale)}</time> · {article.readTime} {$t.article.minRead}</span>
+        </span>
+      </span>
+      <span class="tags">
+        {#each article.tags as tag (tag)}<TagPill id={tag} />{/each}
+      </span>
+      {#if principle}
+        <a class="pill-link" href="{base}/#principles">{$t.article.illustrates} {principle.title}</a>
+      {/if}
     </div>
-    <h1 class="article-title">{la.title}</h1>
-    <p class="article-excerpt">{la.excerpt}</p>
-    <div class="article-meta">
-      <div class="byline">
-        <div class="avatar">TS</div>
-        <div>
-          <div class="byline-name">Trystan Sarrade</div>
-          <div class="byline-sub">
-            <time>{fmtDate(article.date, $t.dateLocale)}</time>
-            <span class="dot">·</span>
-            <span>{article.readTime} {$t.article.minRead}</span>
+
+    {#if article.numbers.length}
+      <dl class="stats stats-sm article-numbers">
+        {#each article.numbers as n (n.label)}
+          <div class="stat">
+            <dt>{n.label}</dt>
+            <dd>{n.value}{#if n.note}<span class="stat-note">{n.note}</span>{/if}</dd>
           </div>
-        </div>
-      </div>
-      <div class="article-actions">
-        <button class="icon-btn" title="Share" onclick={() => alert('Link copied (demo)')}>
-          <Icons name="share" />
-        </button>
-      </div>
-    </div>
-  </header>
+        {/each}
+      </dl>
+    {/if}
+  </div>
+</section>
 
-  <div class="article-layout">
-    <aside class="toc">
-      <div class="toc-label">{$t.article.onThisPage}</div>
-      <ul>
-        {#each toc as tocItem (tocItem.id)}
-          <li class="toc-{tocItem.level} {tocActive === tocItem.id ? 'is-active' : ''}">
-            <a href={`#${tocItem.id}`}>{tocItem.text}</a>
+<div class="container">
+  <div class="doc">
+    {#if toc.length}
+      <aside class="doc-aside">
+        <nav class="toc-card" aria-label={$t.article.onThisPage}>
+          <p class="toc-title">{$t.article.onThisPage}</p>
+          <ol class="toc-list">
+            {#each toc as item (item.id)}
+              <li class={item.level === 3 ? 'is-sub' : ''}>
+                <a href="#{item.id}" class={activeId === item.id ? 'is-active' : ''}>{item.text}</a>
+              </li>
+            {/each}
+          </ol>
+        </nav>
+      </aside>
+    {/if}
+
+    <div class="doc-body">
+      <article class="prose article-prose" bind:this={bodyEl}>
+        <Content />
+      </article>
+
+      <section class="discussion" aria-labelledby="discussion-title">
+        <h2 id="discussion-title">{$t.article.commentsHeading}</h2>
+        <p>{$t.article.commentsText}</p>
+        <Giscus theme="light" lang="en" />
+      </section>
+    </div>
+  </div>
+
+  {#if more.length}
+    <section class="section">
+      <h2 class="section-title section-title-sm">{$t.article.moreTitle}</h2>
+      <ul class="more-notes">
+        {#each more as a (a.slug)}
+          <li>
+            <a class="card-hover" href="{base}/article/{a.slug}/">
+              <span class="note-title">{a.title}</span>
+              <span class="note-meta">
+                <time datetime={a.date}>{fmtDate(a.date, $t.dateLocale)}</time>
+                <span>{a.readTime} {$t.common.minRead}</span>
+              </span>
+              <span class="tags">{#each a.tags as tag (tag)}<TagPill id={tag} />{/each}</span>
+            </a>
           </li>
         {/each}
       </ul>
-    </aside>
-
-    <article class="article-body" bind:this={articleEl}>
-      <svelte:component this={Content} />
-
-      <section class="comments">
-        <h3>{$t.article.commentsHeading}</h3>
-        <Giscus lang={$lang} />
-      </section>
-
-      {#if related.length > 0}
-        <section class="related">
-          <SectionHead eyebrow={$t.article.relatedEyebrow} title={$t.article.relatedTitle} />
-          <ArticleList articles={related} variant="stacked" />
-        </section>
-      {/if}
-    </article>
-  </div>
+    </section>
+  {/if}
 </div>

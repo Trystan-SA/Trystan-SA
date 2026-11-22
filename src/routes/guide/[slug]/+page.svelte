@@ -4,26 +4,22 @@
   import { onMount, onDestroy, tick } from 'svelte';
   import { ARTICLES } from '$lib/data.js';
   import { fmtDate } from '$lib/utils.js';
-  import { t, loc, lang } from '$lib/i18n.js';
+  import { t } from '$lib/i18n.js';
   import TagPill from '$lib/components/TagPill.svelte';
   import SectionHead from '$lib/components/SectionHead.svelte';
   import ArticleList from '$lib/components/ArticleList.svelte';
   import CodeBlock from '$lib/components/CodeBlock.svelte';
+  import Seo from '$lib/components/Seo.svelte';
+  import { pageTitle } from '$lib/site.js';
 
-  const enModules = import.meta.glob('/src/content/guides/*/*/en.svx', { eager: true });
-  const frModules = import.meta.glob('/src/content/guides/*/*/fr.svx', { eager: true });
+  const modules = import.meta.glob('/src/content/guides/*/*/en.svx', { eager: true });
 
   let { data } = $props();
   const guide = $derived(data.guide);
-  const lg = $derived($loc(guide));
 
-  const ContentEn = $derived(
-    Object.entries(enModules).find(([p]) => p.match(/\/(\d+)-([^/]+)\/en\.svx$/)?.[2] === guide.slug)?.[1]?.default
+  const Content = $derived(
+    Object.entries(modules).find(([p]) => p.match(/\/(\d+)-([^/]+)\/en\.svx$/)?.[2] === guide.slug)?.[1]?.default
   );
-  const ContentFr = $derived(
-    Object.entries(frModules).find(([p]) => p.match(/\/(\d+)-([^/]+)\/fr\.svx$/)?.[2] === guide.slug)?.[1]?.default
-  );
-  const Content = $derived($lang === 'fr' && ContentFr ? ContentFr : ContentEn);
 
   let progress = $state(0);
   let activeChapter = $state(null);
@@ -79,6 +75,8 @@
   });
 </script>
 
+<Seo title={pageTitle(guide.title)} description={guide.blurb ?? guide.subtitle ?? guide.title} path="/guide/{guide.slug}/" type="article" />
+
 <div class="reading-progress" style="transform: scaleX({progress})"></div>
 <div class="page guide-page">
   <button class="back-link" onclick={() => goto(`${base}/articles/#guides`)}>{$t.guide.backLink}</button>
@@ -91,8 +89,8 @@
       <span class="dot">·</span>
       <span>{guide.readTime} {$t.common.minRead}</span>
     </div>
-    <h1 class="guide-hero-title">{lg.title}</h1>
-    <p class="guide-hero-subtitle">{lg.subtitle}</p>
+    <h1 class="guide-hero-title">{guide.title}</h1>
+    <p class="guide-hero-subtitle">{guide.subtitle}</p>
 
     <div class="guide-hero-meta">
       <div class="byline">

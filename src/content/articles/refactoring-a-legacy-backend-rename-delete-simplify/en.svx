@@ -5,6 +5,11 @@ date: "2026-06-09"
 readTime: 9
 tags: ["architecture"]
 featured: false
+numbers:
+  - { value: "226", label: "Files changed", note: "One PR, 32 days in review" }
+  - { value: "23,984", label: "Lines deleted", note: "21,649 added: 2,335 net lines gone" }
+  - { value: "19", label: "Tables dropped", note: "13 more renamed" }
+  - { value: "616", label: "Dead names erased", note: "Every \"Workoscope\" in the codebase" }
 ---
 
 In early 2025, I merged one of the biggest PRs of my career at Somanyways: 226 files changed, 21,649 lines added, 23,984 deleted. Thirteen tables renamed, nineteen dropped, an entire backend reorganized. Thirty-two days between opening the PR and merging it, fourteen rounds of review.

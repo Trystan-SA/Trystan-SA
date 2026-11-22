@@ -1,86 +1,118 @@
 <script>
-  import { goto } from '$app/navigation';
   import { base } from '$app/paths';
   import { t } from '$lib/i18n.js';
-  import SectionHead from '$lib/components/SectionHead.svelte';
+  import { SITE, pageTitle } from '$lib/site.js';
+  import { ARTICLES } from '$lib/data.js';
+  import Seo from '$lib/components/Seo.svelte';
+  import Icon from '$lib/components/Icon.svelte';
 
-  const uses = [
-    { key: 'AI',                items: ['Claude Code', 'Multi-agent orchestration', 'AI agents that review code, specs and Q.A.', 'RAG', 'MCP', 'Local LLM finetuning'] },
-    { key: 'Automation',        items: ['n8n', 'Make', 'Hermes', 'Cowork', 'Custom pipelines & connectors'] },
-    { key: 'Languages',         items: ['TypeScript', 'Go', 'Python', 'bit of Rust', "(and anything really, we are in the AI era, syntax doesn't matter anymore)"] },
-    { key: 'Frontend frameworks', items: ['Angular', 'React', 'Svelte'] },
-    { key: 'Backend',           items: ['NestJS', 'Fastify', 'Gin', 'Postgres', 'MongoDB'] },
-    { key: 'Infrastructure',    items: ['Terraform', 'Ansible', 'Kubernetes', 'Coolify', 'AWS', 'Heroku', 'OVH', 'DigitalOcean', 'Hetzner'] },
-    { key: 'CI/CD',             items: ['GitHub Actions', 'Custom hooks', 'AI agents'] },
+  let { data } = $props();
+
+  const principleCount = $derived($t.home.principles.items.length);
+  const flowCounts = $derived([principleCount, data.skillCount, 0, 0]);
+  // Icons and tones for the repo's principles, in README order.
+  const principleLook = [
+    { icon: 'chart', tone: 'accent' },
+    { icon: 'code', tone: 'teal' },
+    { icon: 'outcome', tone: 'amber' },
+    { icon: 'lock', tone: 'pink' }
   ];
 </script>
 
-<div class="page about-page">
+<Seo title={pageTitle($t.about.title)} description={$t.about.lede} path="/about/" />
 
-  <header class="page-head">
-    <h1 class="page-title">Trystan Sarrade</h1>
-    <p class="page-lede">{$t.profile.tagline}</p>
-  </header>
+<section class="blueprint" style="--grid-x: 50%; --grid-y: 0%">
+  <div class="container" style="padding-block: clamp(56px, 7vw, 96px) 72px">
+    <h1 class="page-title">{$t.about.titleStart}<span class="accent-text">{$t.about.titleAccent}</span></h1>
+    <p class="page-lede" style="color: var(--text-2)">{$t.about.lede}</p>
 
-  <div class="about-grid">
-    <div class="about-portrait">
-      <div class="portrait-frame">
-        <img
-          src="{base}/trystanx400.jpg"
-          alt="Trystan Sarrade"
-          width="400"
-          height="400"
-          decoding="async"
-          class="portrait-img"
-        />
-      </div>
-      <dl class="about-facts">
-        <div><dt>{$t.about.basedIn}</dt><dd>Bordeaux, France</dd></div>
-        <div><dt>{$t.about.currently}</dt><dd>{$t.about.currentlyValue}</dd></div>
-        <div>
-          <dt>{$t.about.emailLabel}</dt>
-          <dd><a href="mailto:trystansarrade@gmail.com">trystansarrade@gmail.com</a></dd>
-        </div>
-        <div>
-          <dt>{$t.about.elsewhere}</dt>
-          <dd>
-            <a href="https://github.com/Trystan-SA" target="_blank" rel="noopener">GitHub</a>
-            <span class="dot">·</span>
-            <a href="https://www.linkedin.com/in/trystan-sarrade/" target="_blank" rel="noopener">LinkedIn</a>
-          </dd>
-        </div>
-      </dl>
-    </div>
-
-    <div class="about-prose">
-      {#each $t.about.prose as p, i (i)}
-        <p class={i === 0 ? 'lede-prose' : ''}>{p}</p>
+    <ol class="flow" aria-label={$t.about.flowLabel}>
+      {#each $t.about.flow as box, i (box.title)}
+        {#if i > 0}<li class="flow-arrow" aria-hidden="true">→</li>{/if}
+        <li class="flow-box tone-{box.tone}">
+          <h2 class="flow-title"><span class="dot"></span>{box.title}</h2>
+          <p class="flow-text">
+            {#if i === 3}<code>docs/product/&lt;feature&gt;/</code>{': '}{/if}{box.text(flowCounts[i])}
+          </p>
+        </li>
       {/each}
-
-      <h3>{$t.about.whatIWriteHeading}</h3>
-      <p>{$t.about.whatIWriteText}</p>
-
-      <h3>{$t.about.reachHeading}</h3>
-      <p>{$t.about.reachText}</p>
-
-      <div class="about-actions">
-        <button class="btn btn-primary" onclick={() => goto(`${base}/articles/`)}>
-          {$t.about.readWritingBtn}
-        </button>
-        <button class="btn btn-ghost" onclick={() => goto(`${base}/projects/`)}>{$t.about.seeProjectsBtn}</button>
-      </div>
-    </div>
+    </ol>
   </div>
+</section>
 
-  <section class="section uses-section">
-    <SectionHead eyebrow={$t.about.usesEyebrow} title={$t.about.usesTitle} />
-    <dl class="uses-list">
-      {#each uses as { key, items } (key)}
-        <div>
-          <dt>{$t.about.usesCategories[key] || key}</dt>
-          <dd>{items.join(' · ')}</dd>
+<div class="container">
+  <section class="split">
+    <h2 class="split-title">{$t.about.whyTitle}</h2>
+    <div class="split-body about-prose">
+      <p class="lead">{$t.about.whyLead}</p>
+      {#each $t.about.why as p, i (i)}<p>{p}</p>{/each}
+    </div>
+  </section>
+
+  {#if data.principles.length}
+    <section class="split">
+      <h2 class="split-title">{$t.about.principlesTitle}</h2>
+      <div class="split-body feature-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr))">
+        {#each data.principles as p, i (p.title)}
+          {@const look = principleLook[i % principleLook.length]}
+          <div class="feature-card tone-{look.tone}">
+            <span class="icon-tile" style="width: 40px; height: 40px"><Icon name={look.icon} size={20} /></span>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+          </div>
+        {/each}
+      </div>
+    </section>
+  {/if}
+
+  <section class="split">
+    <h2 class="split-title">{$t.about.insideTitle}</h2>
+    <div class="split-body feature-grid">
+      <a class="feature-card card-hover" href="{base}/skills/">
+        <div class="feature-card-top"><h3>{$t.nav.skills}</h3><span>MIT</span></div>
+        <span class="feature-card-big" style="color: var(--accent)">{data.skillCount} <span>{$t.nav.skills.toLowerCase()}</span></span>
+        <span class="fam-bar" aria-hidden="true">
+          {#each data.families as f (f.id)}<span class="fam-{f.id}" style="flex: {f.count}"></span>{/each}
+        </span>
+        <p>{$t.about.skillsText}</p>
+        <span class="principle-link">{$t.about.skillsCta}</span>
+      </a>
+      <a class="feature-card card-hover" href="{base}/articles/">
+        <div class="feature-card-top"><h3>{$t.nav.articles}</h3><span>CC-BY 4.0</span></div>
+        <span class="feature-card-big">{ARTICLES.length} <span>{$t.about.articlesUnit(ARTICLES.length)}</span></span>
+        <p>{$t.about.articlesText}</p>
+        <span class="principle-link">{$t.about.articlesCta}</span>
+      </a>
+    </div>
+  </section>
+
+  <section style="padding-top: 96px">
+    <div class="contribute">
+      <div class="contribute-copy">
+        <h2 class="split-title" style="max-width: none">{$t.about.contributeTitle}</h2>
+        <p>{$t.about.contributeText}</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-coral" href="{SITE.repo.url}/issues/new" target="_blank" rel="noopener">{$t.about.issueBtn}</a>
+        <a class="btn btn-secondary" href={SITE.repo.url} target="_blank" rel="noopener">{$t.about.repoBtn}</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="maintainer" class="split">
+    <h2 class="split-title">{$t.about.maintainerTitle}</h2>
+    <div class="split-body maintainer">
+      <img class="maintainer-photo" src="{base}/trystanx400.jpg" alt="" width="72" height="72" decoding="async" />
+      <div class="maintainer-body">
+        <p class="maintainer-name">{SITE.maintainer.name}</p>
+        <p class="maintainer-role">{$t.about.maintainerRole}</p>
+        <p class="maintainer-text">{$t.about.maintainerText}</p>
+        <div class="maintainer-links">
+          <a class="link-strong" href="mailto:{SITE.maintainer.email}">{SITE.maintainer.email}</a>
+          <a class="link-strong" href={SITE.maintainer.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="link-strong" href={SITE.maintainer.github} target="_blank" rel="noopener">GitHub ↗</a>
         </div>
-      {/each}
-    </dl>
+      </div>
+    </div>
   </section>
 </div>

@@ -1,0 +1,3 @@
+# Cloudflare Pages redirects. /projects was the old personal career page.
+/projects   /about/  301
+/projects/  /about/  301

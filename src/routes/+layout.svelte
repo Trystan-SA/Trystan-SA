@@ -2,23 +2,27 @@
   import '../app.css';
   import { page } from '$app/stores';
   import { onMount } from 'svelte';
-  import Icons from '$lib/components/icons.svelte';
-  import GithubStarsBadge from '$lib/components/GithubStarsBadge.svelte';
   import { base } from '$app/paths';
-  import { lang, t, initLang, setLang } from '$lib/i18n.js';
+  import GithubStarsBadge from '$lib/components/GithubStarsBadge.svelte';
+  import Icon from '$lib/components/Icon.svelte';
+  import { t } from '$lib/i18n.js';
+  import { SITE } from '$lib/site.js';
 
   let { children } = $props();
   let menuOpen = $state(false);
 
-  const isActive = (path) => {
-    const p = $page.url.pathname;
-    if (path === '/') return p === '/' || p === '';
-    return p === path || p === path + '/' || p.startsWith(path + '/');
-  };
+  // `match` lists the path prefixes that light a link up.
+  const nav = $derived([
+    { href: '/skills/', label: $t.nav.skills, match: ['/skills'] },
+    { href: '/#principles', label: $t.nav.principles, match: [] },
+    { href: '/articles/', label: $t.nav.articles, match: ['/articles', '/article', '/guide'] },
+    { href: '/about/', label: $t.nav.about, match: ['/about'] }
+  ]);
+  const isActive = (item) => item.match.some((m) => $page.url.pathname.startsWith(m));
+  // The CTA band on the home page sits right above the footer.
+  const flushFooter = $derived($page.url.pathname === '/' || $page.url.pathname === '');
 
   onMount(() => {
-    initLang();
-
     if (!import.meta.env.PROD) return;
     // Defer GA4 until the browser is idle so it doesn't fight critical
     // resources for main-thread time or get flagged by Lighthouse for unused
@@ -43,104 +47,75 @@
   });
 
   $effect(() => {
-    // close menu on route change
+    // Close the mobile menu on navigation.
     $page.url.pathname;
     menuOpen = false;
   });
 </script>
 
-
 <div class="shell">
-  <nav class="topnav">
-    <div class="topnav-inner">
-      <a class="brand" href="{base}/" aria-label="Trystan Sarrade">
-        <span class="brand-sub">{$t.profile.brandSub}</span>
-      </a>
-      <div class="nav-links">
-        <a href="{base}/" class={isActive('/') ? 'is-active' : ''}>{$t.nav.home}</a>
-        <a href="{base}/articles/" class={isActive('/articles') ? 'is-active' : ''}>{$t.nav.articles}</a>
-        <a href="{base}/projects/" class={isActive('/projects') ? 'is-active' : ''}>{$t.nav.projects}</a>
-        <a href="{base}/about/" class={isActive('/about') ? 'is-active' : ''}>{$t.nav.about}</a>
-      </div>
-      <div class="nav-tools">
-        <div class="lang-switcher">
-          <button
-            class="lang-btn {$lang === 'en' ? 'is-active' : ''}"
-            onclick={() => setLang('en')}
-          >EN</button>
-          <span class="lang-sep">|</span>
-          <button
-            class="lang-btn {$lang === 'fr' ? 'is-active' : ''}"
-            onclick={() => setLang('fr')}
-          >FR</button>
-        </div>
-        <a
-          href="https://www.linkedin.com/in/trystan-sarrade/"
-          target="_blank"
-          rel="noopener"
-          class="theme-toggle"
-          title="LinkedIn"
-        >
-          <Icons name="linkedin" />
+  <header class="topnav">
+    <div class="container">
+      <div class="topnav-inner">
+        <a class="brand" href="{base}/">
+          <span class="brand-text">
+            <span class="brand-name">{SITE.name}</span>
+            <span class="brand-tag">{$t.brand.tagline}</span>
+          </span>
         </a>
-        <GithubStarsBadge user="Trystan-SA" />
+        <nav class="nav" aria-label="Main">
+          {#each nav as item (item.href)}
+            <a class="nav-link {isActive(item) ? 'is-active' : ''}" href="{base}{item.href}" aria-current={isActive(item) ? 'page' : undefined}>{item.label}</a>
+          {/each}
+          <GithubStarsBadge repo={SITE.repo.slug} />
+        </nav>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
+          onclick={() => (menuOpen = !menuOpen)}
+        >
+          <Icon name={menuOpen ? 'close' : 'menu'} size={18} />
+          {$t.nav.menu}
+        </button>
       </div>
-      <button
-        class="nav-hamburger"
-        aria-label="Toggle menu"
-        aria-expanded={menuOpen}
-        onclick={() => (menuOpen = !menuOpen)}
-      >
-        <span></span><span></span><span></span>
-      </button>
+      <nav id="mobile-menu" class="nav-mobile {menuOpen ? 'is-open' : ''}" aria-label="Main">
+        {#each nav as item (item.href)}
+          <a href="{base}{item.href}" class={isActive(item) ? 'is-active' : ''}>{item.label}</a>
+        {/each}
+        <GithubStarsBadge repo={SITE.repo.slug} />
+      </nav>
     </div>
-    {#if menuOpen}
-      <div class="nav-mobile-menu">
-        <a href="{base}/" class={isActive('/') ? 'is-active' : ''}>{$t.nav.home}</a>
-        <a href="{base}/articles/" class={isActive('/articles') ? 'is-active' : ''}>{$t.nav.articles}</a>
-        <a href="{base}/projects/" class={isActive('/projects') ? 'is-active' : ''}>{$t.nav.projects}</a>
-        <a href="{base}/about/" class={isActive('/about') ? 'is-active' : ''}>{$t.nav.about}</a>
-        <div class="nav-mobile-tools">
-          <div class="lang-switcher">
-            <button class="lang-btn {$lang === 'en' ? 'is-active' : ''}" onclick={() => setLang('en')}>EN</button>
-            <span class="lang-sep">|</span>
-            <button class="lang-btn {$lang === 'fr' ? 'is-active' : ''}" onclick={() => setLang('fr')}>FR</button>
-          </div>
-          <a href="https://www.linkedin.com/in/trystan-sarrade/" target="_blank" rel="noopener" class="theme-toggle" title="LinkedIn">
-            <Icons name="linkedin" />
-          </a>
-          <GithubStarsBadge user="Trystan-SA" />
-        </div>
-      </div>
-    {/if}
-  </nav>
+  </header>
 
   <main class="shell-main">
     {@render children()}
   </main>
 
-  <footer class="footer">
-    <div class="footer-inner">
-      <div>
-        <h4>{$t.footer.siteLabel}</h4>
-        <ul>
-          <li><a href="{base}/">{$t.nav.home}</a></li>
-          <li><a href="{base}/articles/">{$t.nav.articles}</a></li>
-          <li><a href="{base}/projects/">{$t.nav.projects}</a></li>
-          <li><a href="{base}/about/">{$t.nav.about}</a></li>
-        </ul>
+  <footer class="footer {flushFooter ? 'is-flush' : ''}">
+    <div class="container">
+      <div class="footer-top">
+        <p class="footer-tagline">{$t.footer.tagline}</p>
+        <div class="footer-cols">
+          <nav class="footer-col" aria-label={$t.footer.siteLabel}>
+            <p class="footer-col-title">{$t.footer.siteLabel}</p>
+            {#each nav as item (item.href)}
+              <a href="{base}{item.href}">{item.label}</a>
+            {/each}
+          </nav>
+          <nav class="footer-col" aria-label={$t.footer.projectLabel}>
+            <p class="footer-col-title">{$t.footer.projectLabel}</p>
+            <a href={SITE.repo.url} target="_blank" rel="noopener">{$t.footer.github}</a>
+            <a href="{SITE.repo.url}/issues" target="_blank" rel="noopener">{$t.footer.issues}</a>
+            <a href="mailto:{SITE.maintainer.email}">{$t.footer.contact}</a>
+          </nav>
+        </div>
       </div>
-      <div>
-        <h4>{$t.footer.elsewhereLabel}</h4>
-        <ul>
-          <li><a href="https://github.com/Trystan-SA" target="_blank" rel="noopener">GitHub ↗</a></li>
-          <li><a href="https://www.linkedin.com/in/trystan-sarrade/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
-          <li><a href="mailto:trystansarrade@gmail.com">trystansarrade@gmail.com</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>{$t.footer.copyright}</span>
+      <p class="footer-copy">
+        © 2026 {SITE.name}. {$t.footer.maintainedBy} <a href="{base}/about/#maintainer">{SITE.maintainer.name}</a>.
+      </p>
+      <p class="footer-wordmark" aria-hidden="true">Product Engineering</p>
     </div>
   </footer>
 </div>
