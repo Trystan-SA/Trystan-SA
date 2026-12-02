@@ -212,7 +212,7 @@ export default {
     repoBtn: 'View the repository',
     maintainerTitle: 'Maintainer',
     maintainerRole: 'Product engineer · Bordeaux, France',
-    maintainerText: 'AI Product Builder at Hones; before that, sole technical owner of a 30K-user SaaS for a year. Questions, corrections or ideas: email is best.',
+    maintainerText: 'Previously sole technical owner of a 30K-user SaaS for a year. Questions, corrections or ideas: email is best.',
   },
   guide: {
     backLink: '← All guides',
