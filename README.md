@@ -11,9 +11,8 @@ I build SaaS products end to end, as an engineer with a product mindset, and I m
 ## What I'm working on
 
 - 🧰 **[Product Engineer Skills](https://github.com/Trystan-SA/product-engineer-skills)**: open-source agent skills that count the clicks on a happy path, test flows against a UX budget, plan adoption and read A/B tests. [Browse them](https://trystan-sarrade.com/skills/).
-- 🎯 **[Hones](https://hones.fr)** _(2026-Now)_: AI Product Builder. Designing and shipping software products end to end.
+- 🎯 **[Hones](https://hones.fr)** _(2026)_: AI Product Builder. Designed and developed the Hiova AI software factory software
 - 🚀 **[Somanyways](https://somanyways.co)** _(2024–2026)_: Senior Fullstack Engineer on a platform with 30K+ users.
-
 - 🦀 **[laya-candle](https://github.com/Trystan-SA/laya-candle)**: Pure-Rust port of Laya, running JEV-like model locally
 - 🖥️ **[rproc](https://github.com/Trystan-SA/rproc)**: open-source Linux resource & process monitor, inspired by the Windows 11 Task Manager. Built in Rust and Slint.
 
