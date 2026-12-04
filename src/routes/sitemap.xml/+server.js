@@ -9,6 +9,7 @@ const today = new Date().toISOString().split('T')[0];
 function routes() {
   return [
     { path: '/', priority: '1.0', changefreq: 'weekly', lastmod: today },
+    { path: '/fr/', priority: '0.9', changefreq: 'weekly', lastmod: today },
     { path: '/skills/', priority: '0.9', changefreq: 'weekly', lastmod: today },
     ...listSkills().map((s) => ({
       path: `/skills/${s.slug}/`,
@@ -23,7 +24,8 @@ function routes() {
       changefreq: 'yearly',
       lastmod: a.date
     })),
-    { path: '/about/', priority: '0.7', changefreq: 'monthly', lastmod: today }
+    { path: '/about/', priority: '0.7', changefreq: 'monthly', lastmod: today },
+    { path: '/fr/about/', priority: '0.6', changefreq: 'monthly', lastmod: today }
   ];
 }
 

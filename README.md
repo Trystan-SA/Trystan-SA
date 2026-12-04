@@ -1,12 +1,12 @@
 # Product Engineer #
 **Bordeaux, France**
 
-[![Product Engineering Handbook](https://img.shields.io/badge/Product_Engineering_Handbook-e08267?style=flat-square&logo=bookstack&logoColor=white)](https://trystan-sarrade.com)
+[![Website](https://img.shields.io/badge/trystan--sarrade.com-e08267?style=flat-square&logo=googlechrome&logoColor=white)](https://trystan-sarrade.com)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/trystan-sarrade/)
 [![Email](https://img.shields.io/badge/Email-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:trystansarrade@gmail.com)
 ![Stars](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github-star-counter.workers.dev%2Fuser%2FTrystan-SA&query=%24.stars&label=Stars&color=e08267&style=flat-square&logo=github)
 
-I build SaaS products end to end, as an engineer with a product mindset, and I maintain the [Product Engineering Handbook](https://trystan-sarrade.com): principles, open-source agent skills and field notes for engineers who build products.
+I'm a freelance product engineer. I build SaaS products with a software factory: AI agents write, review and test every ticket, and people step in for product decisions, UX review and QA. My site, [trystan-sarrade.com](https://trystan-sarrade.com) (English and French), presents the two offers (Build and Accelerate) and keeps the Product Engineering Handbook behind them: open-source agent skills and field notes.
 
 ## What I'm working on
 
@@ -22,6 +22,6 @@ It doesn't matter anymore. I just use the right tool for the right job
 
 ## Where to find me
 
-- 📘 **[Product Engineering Handbook](https://trystan-sarrade.com)**
+- 🌐 **[trystan-sarrade.com](https://trystan-sarrade.com)**
 - 💼 **[LinkedIn](https://www.linkedin.com/in/trystan-sarrade/)**
 - ✉️ **trystansarrade@gmail.com**

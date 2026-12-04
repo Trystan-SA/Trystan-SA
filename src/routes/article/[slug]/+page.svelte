@@ -15,8 +15,6 @@
   const Content = $derived(modules[`/src/content/articles/${article.slug}/en.svx`]?.default);
 
   const articleUrl = $derived(`${SITE.url}/article/${article.slug}/`);
-  // A principle on the home page that cites this article as its case study.
-  const principle = $derived($t.home.principles.items.find((p) => p.href === `/article/${article.slug}/`));
   const more = $derived(ARTICLES.filter((a) => a.slug !== article.slug).slice(0, 3));
 
   const jsonLd = $derived(
@@ -113,9 +111,6 @@
       <span class="tags">
         {#each article.tags as tag (tag)}<TagPill id={tag} />{/each}
       </span>
-      {#if principle}
-        <a class="pill-link" href="{base}/#principles">{$t.article.illustrates} {principle.title}</a>
-      {/if}
     </div>
 
     {#if article.numbers.length}

@@ -29,14 +29,14 @@
   }
 </script>
 
-<Seo title={pageTitle($t.articles.title)} description={$t.articles.lede(ARTICLES.length, GUIDES.length)} path="/articles/" />
+<Seo title={pageTitle($t.articles.title)} description={$t.articles.lede} path="/articles/" />
 
 <section class="blueprint" style="--grid-x: 20%; --grid-y: 20%">
   <div class="container">
     <div class="page-hero">
       <div class="page-hero-copy">
         <h1 class="page-title">{$t.articles.title}</h1>
-        <p class="page-lede">{$t.articles.lede(ARTICLES.length, GUIDES.length)}</p>
+        <p class="page-lede">{$t.articles.lede}</p>
       </div>
     </div>
   </div>
