@@ -88,8 +88,10 @@
 <svelte:document onclick={onBookClick} />
 
 <div class="shell">
+  <div class="site-head">
   <div class="utilbar">
     <div class="container utilbar-inner">
+      <span class="available">{$t.nav.available}</span>
       {@render socials()}
       {@render langSwitch()}
     </div>
@@ -130,6 +132,7 @@
       </nav>
     </div>
   </header>
+  </div>
 
   <main class="shell-main">
     {@render children()}

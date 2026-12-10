@@ -6,8 +6,8 @@ import { mailto } from './site.js';
 
 /** Cal.com event type per language, as "user/event". Both share one for now. */
 const CAL_LINKS = {
-  en: 'trystan-sarrade-yo13wh/30min',
-  fr: 'trystan-sarrade-yo13wh/30min'
+  en: 'trystan-sarrade-yo13wh/30min-en',
+  fr: 'trystan-sarrade-yo13wh/30min-en'
 };
 const CAL_URL = 'https://cal.com/';
 const NAMESPACE = 'booking';

@@ -6,7 +6,7 @@
 [![Email](https://img.shields.io/badge/Email-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:trystansarrade@gmail.com)
 ![Stars](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github-star-counter.workers.dev%2Fuser%2FTrystan-SA&query=%24.stars&label=Stars&color=e08267&style=flat-square&logo=github)
 
-I'm a Senior Fullstack & AI Engineer. I build SaaS products with a software factory: AI agents write, review and test every ticket, and people step in for product decisions, UX review and QA. My site, [trystan-sarrade.com](https://trystan-sarrade.com), presents the two offers (Build and Accelerate) and keeps the Product Engineering Handbook behind them: open-source agent skills and field notes.
+I'm a Senior Fullstack & AI Engineer. I build SaaS products with a software factory: AI agents write, review and test every ticket, and people step in for product decisions, UX review and QA. My site, [trystan-sarrade.com](https://trystan-sarrade.com), presents the three offers (Launch, Renovate and Equip) and keeps the Product Engineering Handbook behind them: open-source agent skills and field notes.
 
 ## What I'm working on
 

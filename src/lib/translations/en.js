@@ -7,9 +7,10 @@ export default {
     book: 'Book 30 minutes',
     menu: 'Menu',
     langLabel: 'Language',
+    available: 'Available now',
   },
   brand: {
-    tagline: 'AI Product engineer · Software factory expert',
+    tagline: 'AI Product engineer',
   },
   contact: {
     mailSubject: 'Freelance: 30-minute call',
@@ -24,13 +25,13 @@ export default {
     licenses: 'Writing licensed CC-BY 4.0, skills MIT.',
   },
   home: {
-    seoTitle: 'Freelance product engineer: tickets shipped by AI agents',
+    seoTitle: 'Software factory: your tickets shipped by AI agents',
     seoDescription:
-      'I build SaaS products with my software factory: AI agents write, review and test every ticket to high quality standards, and I keep the product decision, the UX review and QA in my own hands.',
-    titleStart: 'Agents ship your tickets. ',
-    titleAccent: 'You decide.',
-    lede: 'I build software factories: AI agents write, review and test every ticket, and your backlog reaches production in a day.',
-    secondaryBtn: 'See the two offers',
+      'I set up software factories: your team writes the tickets, AI agents code, review and test them, and a developer stays accountable for the result. To launch a product, renovate a legacy codebase or equip your team.',
+    titleStart: 'Software factories that ',
+    titleAccent: 'ship your tickets.',
+    lede: "A complete pipeline to speed up development: AI agents spec, code, review and test every ticket, all the way to staging.",
+    secondaryBtn: 'See the three offers',
     factory: {
       label:
         'Animated diagram of the software factory as a horizontal production line. Tickets come in from the left, written by the product team or picked up by hooks from the backlog, meeting notes, user tickets and Sentry errors. They go through five stations: ticket review, code, review (lint, tests, CI, code quality and a code review by an AI agent, in parallel), AI QA on a preview environment, then staging. The ticket review sends a ticket that is too vague back to the backlog. At any station a ticket can go up to a person who decides: a PO or PM at the ticket review, a developer at the next stations, a QA at delivery. Review and QA can send a ticket back to development or to product. Finished tickets end on the right, ready to merge.',
@@ -68,87 +69,133 @@ export default {
         qaProduct: 'QA: unplanned case, back to product',
       },
     },
-    offers: {
-      title: 'Two ways to work together',
-      formatLabel: 'Format',
-      rate: {
-        amount: '€500',
-        label: 'Day rate',
-        text: 'An indicative rate, billed by the number of days. Book a call to get a quote tailored to your needs.',
+    usecases: {
+      title: 'What a factory makes possible',
+      launch: {
+        title: "Ship changes without waiting for a sprint",
+        text: "You are a PO, a PM or a CEO: you can finally ship. You write the ticket, AI agents code, review and test it, your developers keep hold of architecture, cloud and quality.",
+        steps: [
+          "You describe the change in a ticket, in your own words.",
+          "It is specified, coded, reviewed and tested, then reaches a preview.",
+          "You push the change to staging, and the dev team validates the release.",
+        ],
+        fig: {
+          label: "Animated diagram of one change in three columns. On the left, a PO or a CEO writes in plain words for an export button on the reports page. In the middle, the factory specifies the ticket, codes it, has it reviewed by AI, which scans the code, and tests it: an AI cursor clicks the new button. On the right, the preview of the reports page shows the new button, ready to be approved. It then goes to staging, where a developer checks it before it reaches production.",
+          requestTitle: "Request",
+          by: 'PO or CEO',
+          request: "“Add an export button to the reports.”",
+          factory: "Factory",
+          checks: ["Ticket spec", "Code", "AI review", "Tests"],
+          preview: "Preview",
+          page: "Reports",
+          button: "Export",
+          approve: "Approve",
+          approved: "Approved",
+          release: ['Staging', 'Developer check', 'Production'],
+        },
       },
+      legacy: {
+        title: "Clean up or rewrite your legacy, without stopping new features",
+        text: "Your code has become risky to change, and cleaning it up keeps being postponed. With loop engineering, agents work in loops until they reach the goal you set, whether you refactor it or rewrite it all in another language.",
+        steps: [
+          "Tests record what the code does today.",
+          "Agents rewrite it in small pieces, in the same language or a new one, and keep going until the same tests pass.",
+          "The dev team validates each piece, while features keep shipping.",
+        ],
+        fig: {
+          label: "Animated code window: a legacy PHP function that totals an invoice is rewritten line by line in TypeScript. The same three tests, passing on the PHP version, then pass on the TypeScript version, and the dev team validates.",
+          testsTitle: "Same tests",
+          tests: ["Total includes VAT", "Gifts are free", "Empty invoice is 0"],
+          validate: "Awaiting dev validation",
+          validated: "Validated by the dev team",
+        },
+        industry: {
+          title: 'Bun, rewritten from Zig to Rust',
+          figure: '11 days',
+          result: 'to port 535,000 lines.',
+          text: 'Claude agents worked in loops: one writes, two review, one fixes, until the whole test suite passed. A human watched and corrected the loops.',
+          link: 'Read the Bun team’s account',
+        },
+        story: {
+          title: 'I lived it at SoManyWays',
+          text: 'The application had pivoted three times in two years, legacy code was piling up, and every change brought its share of 500 errors. The refactoring was hard to justify to leadership.',
+          link: 'Read the full story',
+          figure: '⅓',
+          result: 'of the time: with AI agents, we rewrote entire parts of the codebase.',
+        },
+      },
+    },
+    profile: {
+      title: "My profile",
+      role: "Freelance product engineer · Bordeaux, remote across Europe",
+      text: "More than seven years building B2B SaaS in EdTech and HRTech. I use AI to ship faster and I build my own software factories.",
+    },
+    offers: {
+      title: 'Three ways to work together',
+      work: 'Work with me',
       items: [
         {
           tone: 'accent',
-          verb: 'Build',
-          text: 'You have a product or an internal tool to ship. We shape the feature together, or I take your brief and deliver it, with a software factory built for your project.',
+          verb: 'Launch',
+          text: 'You have an idea for a product or an internal tool. I build it from scratch with a factory designed for your project, then hand it over: you keep the product moving by writing tickets.',
           points: [
-            'Ship new features this week',
-            'Every change reviewed by three different models: Fable 5.2, Astra and Carbon',
-            'Your team keeps the product decisions',
+            'A live product your customers can use',
+            'The repository and the factory stay under your control',
+            'You try every change before it goes live',
+            'No developer on your side? I stay the technical guarantor',
           ],
-          format: 'Work on your backlog, billed by the day',
+          format: 'Building the product and its factory',
         },
         {
           tone: 'teal',
-          verb: 'Accelerate',
-          text: "Your dev team hasn't got the most out of AI agents yet. I install the pipeline on your repository and train the team to drive it, with one goal: doubling your merged PRs.",
+          verb: 'Renovate',
+          text: 'Your SaaS is slowing down under its legacy code. We set a verifiable goal, then I run agents in loops until they reach it (loop engineering): tests, CI/CD, refactoring and infrastructure, without freezing your roadmap.',
+          points: [
+            'Diagnostic of the repository and the infrastructure, with a costed plan',
+            'Refactoring shipped in stages, protected by tests',
+          ],
+          format: 'Diagnostic, then code and infrastructure put back in order',
+        },
+        {
+          tone: 'amber',
+          verb: 'Equip',
+          text: "Your dev team hasn't got the most out of AI agents yet. I install the factory on your repository and train your developers to answer for it.",
           points: [
             'One-day diagnostic on your repository',
             'Pipeline installed: spec, code, cross-review, tests',
             'Team trained on its own tickets',
           ],
-          format: 'Training and building your internal software factory',
+          format: 'Factory set-up and team training',
         },
-      ],
-    },
-    control: {
-      title: 'People stay in charge, without slowing things down',
-      lede: 'When code gets written this fast, the human steps become the bottleneck. I set them up to take minutes, not days.',
-      items: [
-        { icon: 'target', tone: 'accent', title: 'Product decisions', text: 'My open-source Product Engineer Skills count the clicks, measure adoption and read the A/B tests. You decide on evidence, in minutes.', link: 'Browse the product engineering skills →' },
-        { icon: 'cursor', tone: 'pink', title: 'UX review', text: 'Each ticket ships with its own preview environment. A person reviews every flow in one click.' },
-        { icon: 'check', tone: 'teal', title: 'QA', text: 'An agent tests first and reports. A person judges whether the feature is good, then decides to merge.' },
       ],
     },
     proof: {
       title: 'What backs this up',
       stats: {
-        stars: 'GitHub stars on the open-source skills',
+        stars: 'GitHub stars on my open-source projects',
         users: 'Users on the SaaS I led technically',
-        infra: 'Infrastructure costs on that platform',
-        training: 'Rating from 500+ learners I trained',
+        infra: 'Off the SaaS tooling and hosting bill at SoManyWays',
       },
       articleLink: 'Article: 8 months without writing a line of code',
       aboutLink: 'About me and my experience',
     },
     expertise: {
       title: 'What the factory is built on',
-      lede: 'It runs on open-source skills I maintain and on practices I write about. All of it is public.',
+      lede: "It runs on ForgeBox, the open-source, self-hosted software factory I am building. Everything is public.",
       openSourceTitle: 'Open source',
+      forgebox: {
+        name: "ForgeBox",
+        text: "A self-hosted software factory for organisations, written in Rust. Every agent runs in its own container.",
+        cta: "View on GitHub ↗",
+      },
       skills: {
         name: 'Product Engineer Skills',
-        license: 'MIT',
         unit: 'skills',
         text: 'Agent skills that count the clicks on a happy path, test flows against a UX budget, plan adoption and read A/B tests.',
         stars: (n) => `${n} stars on GitHub`,
         cta: 'Browse the skills →',
       },
-      rproc: {
-        name: 'rproc',
-        tag: 'Rust · Slint',
-        text: 'A Linux process monitor, inspired by the Windows 11 Task Manager.',
-        cta: 'View on GitHub ↗',
-      },
-      laya: {
-        name: 'laya-candle',
-        tag: 'Rust',
-        text: 'A pure-Rust port of the Laya model, run locally.',
-        cta: 'View on GitHub ↗',
-      },
-      notesTitle: 'Articles',
-      notesAll: (n) => `All articles (${n}) →`,
     },
-    regie: 'Also available for long missions as a senior fullstack engineer (TypeScript, Angular, NestJS).',
     cta: {
       title: "Let's talk about your next release",
       text: '30 minutes, no commitment. Bring a ticket or a backlog and we look at what the factory would do with it.',
@@ -226,6 +273,59 @@ export default {
     clearFilters: 'Clear filters',
     readGuide: 'Read the guide →',
   },
+  cases: {
+    did: "What I did",
+    results: "Results",
+    link: "See the details",
+    article: "Read the story of the rewrite",
+    items: {
+      "SoManyWays": {
+        context: "A B2B learning platform for 30,000+ people, including large European enterprise accounts. Taken over from a web agency in 2021 with heavy legacy code, it went from B2C to HR teams, then to the engagement of managers in training.",
+        did: [
+          "Restarted new feature development in 2024, then took full ownership of the tech project in 2025, as the solo developer.",
+          "Stayed agile and pivoted the application.",
+          "Reworked the database and the core of the application, and refactored the legacy code with DDD and TDD.",
+          "Built AI assistants grounded in course content and help with managing the learning path.",
+          "Rebuilt the cloud infrastructure, set up CI/CD and replaced no-code tools (Retool, Typeform) with internal applications.",
+          "Set up agentic development practices in the team.",
+        ],
+        results: [
+          "Tooling and hosting bill cut by 80%.",
+          "Faster code delivery thanks to software factories.",
+          "Application scaled from B2C users to large B2B accounts, driving the company's growth.",
+          "A legacy application turned into an AI product.",
+        ],
+      },
+      "Criterium": {
+        context: "AI-native SaaS for creating training programs, built around an autonomous agent. From a brief and a target certification, the agent writes the whole program.",
+        did: [
+          "An agent that writes lessons, quizzes, assignments, podcasts and videos, and asks the trainer when information is missing.",
+          "Assignment grading, with trainer review.",
+          "Instant answers from the AI agent to learners' questions about the course material.",
+          "A RAG engine on PgVector, tool orchestration and a harness that quality-checks the output.",
+          "In-house Go rewrites of LangChain, LangGraph and LangSmith equivalents.",
+        ],
+        results: [
+          "Reached €500 MRR.",
+          "Built a harness that served real users in production.",
+          "Product discontinued in 2026.",
+        ],
+      },
+      "Comptoir Des Rédacteurs": {
+        context: "Bringing tech to a digital nomad training centre: setting up an LMS and scaling learner support with internal management tools.",
+        did: [
+          "Set up the learning platform.",
+          "Built a dashboard on the Moodle LMS API.",
+          "Brought ChatGPT into the workflows from 2023: grading, course generation, learner tracking and audit preparation (GPT, Make).",
+          "Wrote and delivered training courses (WordPress, e-commerce).",
+          "In 2026, on a contract: built a factory to automate video course production, answers to learners and assignment grading.",
+        ],
+        results: [
+          "500+ learners trained, rated 4.7/5.",
+        ],
+      },
+    },
+  },
   about: {
     seoTitle: 'About',
     seoDescription:
@@ -233,13 +333,23 @@ export default {
     titleStart: "I'm Trystan Sarrade, ",
     titleAccent: 'a product engineer.',
     lede: 'I am based in Bordeaux, France, and work remotely across Europe. I have spent more than seven years building B2B SaaS products in EdTech and HRTech. French is my native language and I work in professional English.',
-    how: {
-      title: 'How I work',
-      lead: 'Since October 2025, I have written essentially all of my production code through AI agents.',
-      paragraphs: [
-        'Around that I built a software factory. For every ticket, agents write the spec and the code, a second model reviews it, and lint, tests and static analysis run until everything passes.',
-        'Software factories are becoming the next big thing in software development, and the method reaches beyond code: the same workflows can be automated in sales, marketing, writing, video editing and graphic assets.',
-        'It is the piece that was missing: people stay in the control loop, on product decisions, UX review and QA, and the AI is left to do what it does best, going fast.',
+    missions: {
+      title: "Freelance contracts",
+      items: [
+        {
+          org: "Software company",
+          role: "Product Builder",
+          period: "2026 · 1 month",
+          summary: "Software factory and CI/CD software, to speed up ticket delivery for its customers.",
+          stack: "Electron, React, Railway",
+          did: [
+            "Designed and developed the product, as a product builder, working directly with the CEO.",
+            "Electron and React desktop application, with Mac, Linux and Windows builds.",
+            "Ran a workshop for the teams on design with Claude Code.",
+            "Improved the AI agents and skills used internally.",
+            "Customer discovery: calls with prospective customers to understand how they would use the product and to resolve issues and software errors.",
+          ],
+        },
       ],
     },
     experience: {
@@ -247,23 +357,23 @@ export default {
       items: [
         {
           org: 'SoManyWays',
+          summary: "I led the tech on a B2B learning platform: AI features, legacy refactoring, CI/CD and cloud.",
           role: 'Senior Fullstack Engineer',
-          period: 'Apr 2024 – Nov 2026',
-          text: "I led technical decisions on a B2B learning platform used by **30,000+ people**, including large European enterprise accounts in finance, insurance and energy, and turned a legacy application into an AI product. I built the AI features that support learners through their training: assistants grounded in their own course content (RAG, LangChain, OpenRouter) and help with managing their learning path. I also set up **agentic development practices** for the dev team. On the engineering side, I refactored legacy code with DDD and TDD, set up CI/CD, replaced no-code tools (Retool, Typeform) with internal applications and rebuilt the cloud setup, which **cut infrastructure costs by 80%**.",
-          stack: "TypeScript, NestJS, Angular, PostgreSQL, AWS, Terraform, Docker, RAG, LangChain, OpenRouter",
+          period: 'Apr 2024 – Nov 2026 · 3 years',
+          stack: "TypeScript, NestJS, Angular, PostgreSQL, AWS, Terraform, Docker",
         },
         {
           org: 'Criterium',
+          summary: "AI-native SaaS where an autonomous agent writes complete training programs.",
           role: 'Founding Engineer',
           period: '2025 – 2026',
-          text: "An **AI-native SaaS** for creating training programs, built around an autonomous agent. From a brief and a target certification, the agent writes the whole program: lessons, quizzes, assignments, podcasts and videos. When it lacks information, it asks the trainer. It grades learners' assignments and sends them to the trainer for review, and learners can ask it questions about the course and get clear answers. Under the hood: a sub-second RAG engine on PgVector, tool orchestration and a harness that quality-checks what the agent produces. It reached **€500 MRR**. I discontinued it in 2026.",
           stack: "Go, Svelte, PostgreSQL, PgVector, Redis, OpenRouter",
         },
         {
           org: 'Comptoir Des Rédacteurs',
+          summary: "I set up the learning platform and brought ChatGPT into the workflows from 2023.",
           role: 'Fullstack Engineer',
           period: 'Jan 2020 – Jan 2024',
-          text: "I built the internal operations platform (trainer management, booking, Qualiopi compliance) and a dashboard on the Moodle LMS API. From 2023, I brought ChatGPT into the workflows: grading learners' assignments, generating course content, tracking students and preparing Qualiopi audits (GPT, Make). I created training programs taken by **500+ learners, rated 4.7/5**.",
         },
       ],
     },
@@ -274,8 +384,8 @@ export default {
     contact: {
       title: 'Contact',
       role: 'Product engineer · Bordeaux, France',
-      text: 'Email is the quickest way to reach me. A first call is 30 minutes and commits you to nothing.',
-      offers: 'See the two offers →',
+      text: 'Email is the quickest way to reach me. Take a quick 30-minute call with me!',
+      offers: 'See the three offers →',
     },
   },
   guide: {

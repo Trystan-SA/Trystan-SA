@@ -2,22 +2,16 @@
   // About page, served in English at /about/ and in French at /fr/about/.
   import { base } from '$app/paths';
   import { t, lang, alternates, localePath } from '$lib/i18n.js';
-  import { SITE, pageTitle } from '$lib/site.js';
+  import { SITE, LOGOS, orgSlug, pageTitle } from '$lib/site.js';
   import { bookHref } from '$lib/booking.js';
-  import { rich } from '$lib/utils.js';
   import Seo from '$lib/components/Seo.svelte';
   import Icon from '$lib/components/Icon.svelte';
 
   let { data } = $props();
 
-  // Company logos shown next to each experience, keyed by organisation name.
-  const LOGOS = {
-    SoManyWays: 'somanyways.jpg',
-    Criterium: 'criterium.jpg',
-    'Comptoir Des Rédacteurs': 'comptoir-des-redacteurs.jpg'
-  };
-
   const a = $derived($t.about);
+  const c = $derived($t.cases);
+  const ARTICLE = '/article/never-wrote-a-single-line-of-code-in-8-months/';
   const fmtStars = (n) => n.toLocaleString($lang === 'fr' ? 'fr-FR' : 'en-US');
   const book = $derived(bookHref($lang, $t.contact.mailSubject));
 </script>
@@ -41,30 +35,55 @@
 
 <div class="container">
   <section class="split">
-    <h2 class="split-title">{a.how.title}</h2>
-    <div class="split-body about-prose">
-      <p class="lead">{a.how.lead}</p>
-      {#each a.how.paragraphs as p (p)}<p>{p}</p>{/each}
-    </div>
-  </section>
-
-  <section class="split">
     <h2 class="split-title">{a.experience.title}</h2>
-    <ol class="split-body xp">
-      {#each a.experience.items as item (item.org)}
-        <li class="xp-item">
-          <div class="xp-head">
-            <h3 class="xp-org">
-              {#if LOGOS[item.org]}<img class="xp-logo" src="{base}/logos/{LOGOS[item.org]}" alt="" width="40" height="40" loading="lazy" decoding="async" />{/if}
-              {item.org}
-            </h3>
-            <p class="xp-meta">{item.role} · {item.period}</p>
-          </div>
-          {#if item.text}<p class="xp-text">{@html rich(item.text)}</p>{/if}
-          {#if item.stack}<p class="xp-stack">{item.stack}</p>{/if}
-        </li>
-      {/each}
-    </ol>
+    <div class="split-body">
+      <div class="missions">
+        <h3 class="missions-title">{a.missions.title}</h3>
+        {#each a.missions.items as item (item.org)}
+          <article id={orgSlug(item.org)} class="mission">
+            <h4>{item.org} · {item.role}</h4>
+            <p class="xp-meta">{item.period}</p>
+            <p>{item.summary}</p>
+            <details>
+              <summary>{c.did}</summary>
+              <ul>
+                {#each item.did as line (line)}<li>{line}</li>{/each}
+              </ul>
+              <ul class="mission-tags">
+                {#each item.stack.split(', ') as tag (tag)}<li>{tag}</li>{/each}
+              </ul>
+            </details>
+          </article>
+        {/each}
+      </div>
+      <ol class="xp">
+        {#each a.experience.items as item (item.org)}
+          {@const detail = c.items[item.org]}
+          <li id={orgSlug(item.org)} class="xp-item">
+            <div class="xp-head">
+              <h3 class="xp-org">
+                {#if LOGOS[item.org]}<img class="xp-logo" src="{base}/logos/{LOGOS[item.org]}" alt="" width="40" height="40" loading="lazy" decoding="async" />{/if}
+                {item.org}
+              </h3>
+              <p class="xp-meta">{item.role} · {item.period}</p>
+            </div>
+            <p class="xp-text">{detail.context}</p>
+            <div class="xp-detail">
+              <h4>{c.did}</h4>
+              <ul>
+                {#each detail.did as line (line)}<li>{line}</li>{/each}
+              </ul>
+              <h4>{c.results}</h4>
+              <ul>
+                {#each detail.results as line (line)}<li>{line}</li>{/each}
+              </ul>
+            </div>
+            {#if item.stack}<p class="xp-stack">{item.stack}</p>{/if}
+            {#if item.org === 'SoManyWays'}<a class="link-strong xp-more" href="{base}{ARTICLE}">{c.article} →</a>{/if}
+          </li>
+        {/each}
+      </ol>
+    </div>
   </section>
 
   <section class="split split-ruled">
